@@ -13,7 +13,7 @@ public interface ApprovalRuleRepository extends JpaRepository<ApprovalRule, Long
     @Query("SELECT r FROM ApprovalRule r WHERE " +
            "(r.department.departmentId = :deptId OR r.department IS NULL) AND " +
            "(r.category.categoryId = :catId OR r.category IS NULL) AND r.isActive = true " +
-           "AND :amount >= r.minAmount AND (r.maxAmount IS NULL OR :amount <= r.maxAmount) " +
+           "AND :amount >= r.minAmount AND :amount <= r.maxAmount " +
            "ORDER BY r.department.departmentId DESC, r.category.categoryId DESC LIMIT 1")
     Optional<ApprovalRule> findMatchingRule(
             @Param("deptId") Long departmentId,

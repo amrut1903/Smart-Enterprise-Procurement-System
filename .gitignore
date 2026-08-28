@@ -1,27 +1,49 @@
-﻿# IDE
-.vscode/
-.idea/
-
-# Backend
-backend/target/
+# =========================
+# Java / Maven
+# =========================
+target/
+*.class
 *.jar
+*.war
 
-# Frontend
-frontend/node_modules/
-frontend/dist/
-frontend/build/
+# =========================
+# Node / React
+# =========================
+node_modules/
+dist/
+build/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Config
+# =========================
+# Environment / Secrets
+# =========================
 .env
 .env.*
 !.env.example
-application.properties
-application.yml
 
-# Logs
-*.log
-npm-debug.log*
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+*.iml
 
+# =========================
 # OS
+# =========================
 .DS_Store
 Thumbs.db
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Local configuration
+# =========================
+application-local.properties
+application-local.yml

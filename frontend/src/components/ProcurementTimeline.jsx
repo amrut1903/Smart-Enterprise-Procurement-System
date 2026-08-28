@@ -1,7 +1,7 @@
 import { Check, X, User, Clock } from 'lucide-react';
 import './ProcurementTimeline.css';
 
-export default function ProcurementTimeline({ status, historyEvents = [], submittedDate, submittedBy, supplierVerificationNode }) {
+export default function ProcurementTimeline({ status, historyEvents = [], submittedDate, submittedBy }) {
   const isRejected = status === 'REJECTED';
   const isOrderCreated = status === 'ORDER_CREATED';
   const isApproved = status === 'APPROVED' || isOrderCreated;
@@ -20,29 +20,10 @@ export default function ProcurementTimeline({ status, historyEvents = [], submit
   ];
 
   historyEvents.forEach((event) => {
-    // Filter out duplicate submission events from backend history
-    if (event.step === 'Submitted' || event.step === 'Requisition CREATE' || event.remarks?.includes('Created Requisition') || event.step === 'Approval APPROVE') {
-      return;
-    }
-    
     const rejected = event.step === 'Rejected' || event.remarks?.toLowerCase().includes('reject');
-    
-    let displayTitle = event.step;
-    if (displayTitle === 'Approved' || displayTitle === 'Approval APPROVE' || event.remarks?.includes('Actioned via detail page')) {
-      displayTitle = 'Approved';
-    }
-    if (displayTitle === 'Approved') {
-        displayTitle = 'Approved by ' + event.actionedBy;
-    }
-    
-    let displayDescription = event.remarks || (rejected ? 'This request was rejected.' : 'Approval completed.');
-    if (displayDescription === 'Actioned via detail page' || displayDescription.includes('sequence queue')) {
-        displayDescription = 'Approval completed.';
-    }
-
     steps.push({
-      title: rejected ? 'Rejected' : displayTitle,
-      description: rejected ? 'This request was rejected.' : displayDescription,
+      title: rejected ? 'Rejected' : 'Approved',
+      description: event.remarks || (rejected ? 'This request was rejected.' : 'Signed off by approver.'),
       actionedBy: event.actionedBy,
       date: event.date,
       state: rejected ? 'rejected' : 'completed',
@@ -54,16 +35,6 @@ export default function ProcurementTimeline({ status, historyEvents = [], submit
       title: 'Awaiting Sign-off',
       description: 'Pending signature review in cost-center routing.',
       actionedBy: 'Assigned Sequence',
-      date: null,
-      state: 'active',
-    });
-  }
-
-  if (status === 'AWAITING_SUPPLIER_ASSIGNMENT') {
-    steps.push({
-      title: 'Supplier Assignment',
-      description: 'Pending Procurement Admin supplier assignment.',
-      actionedBy: 'Procurement Admin',
       date: null,
       state: 'active',
     });
@@ -84,7 +55,7 @@ export default function ProcurementTimeline({ status, historyEvents = [], submit
       description: 'Will generate automatically once fully approved.',
       actionedBy: 'System Engine',
       date: null,
-      state: status === 'AWAITING_SUPPLIER_ASSIGNMENT' ? 'upcoming' : 'upcoming',
+      state: 'upcoming',
     });
   }
 
@@ -141,12 +112,6 @@ export default function ProcurementTimeline({ status, historyEvents = [], submit
                 <User size={12} className="actor-icon" />
                 <span>{step.actionedBy}</span>
               </div>
-
-              {step.title === 'Supplier Assignment' && supplierVerificationNode && (
-                <div style={{ marginTop: '12px' }}>
-                  {supplierVerificationNode}
-                </div>
-              )}
             </div>
           </div>
         );
